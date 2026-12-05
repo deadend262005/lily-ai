@@ -1,0 +1,48 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+id_ecdsa
+credentials.json
+secrets.json
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Lily personal data and downloaded models
+lily_history.db
+lily_history.db-*
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+models/
+*.onnx
+*.bin
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

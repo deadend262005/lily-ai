@@ -1,0 +1,42 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+
+  lily:
+    build: .
+    init: true
+    depends_on:
+      ollama:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LILY_MODEL: ${LILY_MODEL:-qwen2.5:7b}
+      LILY_OLLAMA_URL: ${LILY_OLLAMA_URL:-http://ollama:11434/api/chat}
+      LILY_OLLAMA_TIMEOUT: ${LILY_OLLAMA_TIMEOUT:-120}
+      LILY_TEMPERATURE: ${LILY_TEMPERATURE:-0.7}
+      LILY_MAX_OUTPUT_TOKENS: ${LILY_MAX_OUTPUT_TOKENS:-512}
+      LILY_CONTEXT_MESSAGES: ${LILY_CONTEXT_MESSAGES:-16}
+      LILY_CONTEXT_CHARACTERS: ${LILY_CONTEXT_CHARACTERS:-12000}
+      LILY_DATABASE: ${LILY_DATABASE:-/data/lily_history.db}
+      LILY_LOG_LEVEL: ${LILY_LOG_LEVEL:-WARNING}
+    volumes:
+      - lily_data:/data
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+volumes:
+  lily_data:
+  ollama_models:

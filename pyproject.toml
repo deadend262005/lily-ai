@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lily-local-assistant"
+version = "0.1.0"
+description = "A local, voice-enabled terminal assistant powered by Ollama"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Lily contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+voice = [
+  "faster-whisper>=1.1,<2",
+  "kokoro-onnx>=0.6,<1",
+  "sounddevice>=0.5,<1",
+  "webrtcvad-wheels>=2,<3",
+]
+wakeword = ["openwakeword>=0.6,<1"]
+
+[project.scripts]
+lily = "lily:main"
+
+[tool.setuptools]
+py-modules = ["lily"]
+
+[tool.pytest.ini_options]
+python_files = ["test_*.py"]
+testpaths = ["tests", "."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]

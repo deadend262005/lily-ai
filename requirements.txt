@@ -1,0 +1,2 @@
+# Core assistant uses only the Python 3.12 standard library.
+# Install optional capabilities with: pip install -e '.[voice]'

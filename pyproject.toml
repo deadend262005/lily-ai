@@ -14,7 +14,7 @@ authors = [{ name = "Lily contributors" }]
 dependencies = []
 
 [project.optional-dependencies]
-test = ["pytest>=8,<9"]
+test = ["pytest>=8,<9", "webrtcvad-wheels>=2,<3"]
 voice = [
   "faster-whisper>=1.1,<2",
   "kokoro-onnx>=0.6,<1",
